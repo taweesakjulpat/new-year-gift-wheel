@@ -24,17 +24,8 @@ npm start
 
 เสียงอ่านจะใช้เสียงภาษาไทยของเครื่องก่อน หากไม่มีจะลองใช้เสียงอ่านภาษาไทยออนไลน์ จึงต้องมีอินเทอร์เน็ตสำหรับเสียงสำรอง
 
-## นำขึ้น GitHub
+## เผยแพร่และโฮสต์
 
-สร้าง repository เปล่าบน GitHub แล้วรันคำสั่งในโฟลเดอร์นี้ (แทนที่ URL ด้วย repository ของคุณ):
+ซอร์สโค้ดเผยแพร่ไว้ที่ [taweesakjulpat/new-year-gift-wheel](https://github.com/taweesakjulpat/new-year-gift-wheel)
 
-```bash
-git init
-git add .
-git commit -m "Create New Year gift wheel"
-git branch -M main
-git remote add origin https://github.com/USERNAME/REPOSITORY.git
-git push -u origin main
-```
-
-เว็บนี้เปิดผ่าน GitHub Pages ได้เช่นกัน เพราะหน้าเว็บทำงานในเบราว์เซอร์ทั้งหมด แต่การรัน `npm start` ใช้ Node.js ในเครื่องหรือบนโฮสต์ที่รองรับ Node.js
+เว็บต้องรันผ่าน Node.js เพื่อให้บันทึกข้อมูลลง `database.txt` ได้ GitHub Pages ไม่รองรับ Node.js API นี้ หากต้องการ URL สำหรับให้ผู้อื่นเปิดใช้งาน ต้องนำโปรเจกต์ไปโฮสต์บนบริการที่รองรับ Node.js และตั้งคำสั่งเริ่มต้นเป็น `npm start`
