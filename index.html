@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c36"><title>วงล้อของขวัญ | New Year Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="enhancements.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar"><a class="brand" href="#home" aria-label="หน้าแรก"><span class="brand-mark">✳</span><span>GIFT<span class="brand-light">SPIN</span><small>NEW YEAR PARTY</small></span></a>
+    <nav class="nav"><button class="nav-link active" data-page="home"><span>◉</span> วงล้อจับรางวัล</button><button class="nav-link" data-page="setup"><span>⚙</span> ตั้งค่างาน</button></nav>
+    <div class="top-actions"><div class="top-status"><i></i> พร้อมเริ่มกิจกรรม</div><button id="soundToggle" class="utility-button" type="button" aria-pressed="true">🔊 เสียง</button><button id="fullscreenButton" class="utility-button fullscreen-button" type="button">⛶ <span>เต็มจอ</span></button></div>
+  </header>
+  <main>
+    <section id="home" class="page active-page">
+      <div class="intro"><div class="eyebrow"><span>✦</span> THE YEAR-END CELEBRATION</div><h1>ใครจะได้<span>ของขวัญ</span>กันนะ?</h1><p>หมุนวงล้อ แล้วมาลุ้นไปพร้อมกัน 🎁</p></div>
+      <div class="game-layout">
+        <aside class="side-card participant-card"><div class="card-heading"><div><span class="mini-label">PARTICIPANTS</span><h2>ผู้ร่วมสนุก</h2></div><span class="count-pill" id="peopleCount">0 คน</span></div><div id="peopleList" class="people-list"></div><div class="card-foot"><span class="live-dot"></span><span id="remainingText">เพิ่มรายชื่อเพื่อเริ่มสนุก</span></div></aside>
+        <section class="wheel-column"><div class="wheel-stage"><div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div><div class="pointer"></div><div class="wheel-rim"><canvas id="wheel" width="600" height="600" aria-label="วงล้อสุ่มรายชื่อ"></canvas><div class="wheel-center"><span>✳</span></div></div></div>
+          <button id="spinButton" class="spin-button"><span class="spin-icon">↻</span><span>หมุนวงล้อ!</span><span class="button-arrow">→</span></button><p class="hint">กดปุ่มเพื่อเริ่มลุ้น <b>·</b> ระบบจะประกาศชื่อและหมายเลขกล่องให้</p></section>
+        <aside class="side-card prize-card"><div class="card-heading"><div><span class="mini-label">GIFT BOXES</span><h2>กล่องของขวัญ</h2></div><span class="gift-icon">🎁</span></div><div class="gift-count"><strong id="giftTotal">0</strong><span>กล่อง</span></div><div class="progress-track"><span id="progressBar"></span></div><div class="gift-meta"><span>จับไปแล้ว</span><strong id="giftUsed">0 / 0</strong></div><div class="prize-note"><span>✦</span><p>ทุกกล่องมีความสุข<br>ซ่อนอยู่ข้างใน</p></div></aside>
+      </div>
+      <section class="winner-panel" id="winnerPanel" aria-live="polite"><span class="winner-star">✦</span><div><span class="mini-label">LUCKY WINNER</span><h2 id="winnerName">พร้อมลุ้นหรือยัง?</h2><p id="winnerMessage">ผู้โชคดีคนต่อไปอาจเป็นคุณ ✨</p></div><div class="winner-box" id="winnerBox">🎁<span>?</span></div><div class="confetti" aria-hidden="true">✦　✧　✦</div></section>
+    </section>
+    <section id="setup" class="page setup-page"><div class="intro setup-intro"><div class="eyebrow"><span>✦</span> MAKE IT YOUR PARTY</div><h1>เตรียม<span>ความสนุก</span></h1><p>ใส่รายชื่อผู้ร่วมกิจกรรม และจำนวนกล่องของขวัญ</p></div>
+      <div class="setup-grid"><section class="setup-card"><div class="section-title"><span class="title-icon people-icon">♙</span><div><span class="mini-label">WHO'S PLAYING?</span><h2>รายชื่อผู้ร่วมสนุก</h2></div></div><label class="field-label" for="nameInput">เพิ่มชื่อผู้เล่น</label><div class="input-row"><input id="nameInput" maxlength="30" placeholder="พิมพ์ชื่อ เช่น น้องมีนา" autocomplete="off"><button id="addPerson" class="add-button">＋ เพิ่มชื่อ</button></div><p class="field-hint">กด Enter เพื่อเพิ่มชื่อได้ทันที</p><div id="setupPeople" class="setup-people"></div><div class="empty-hint" id="emptyPeople">ยังไม่มีรายชื่อ — เพิ่มคนแรกได้เลย!</div><div class="owner-heading"><span>เจ้าของกล่อง</span><small>เลือกเลขกล่องที่แต่ละคนนำมา ระบบจะกันไม่ให้จับได้ของตัวเอง</small></div><div id="giftOwners" class="gift-owners"></div></section>
+      <section class="setup-card gift-setup"><div class="section-title"><span class="title-icon box-icon">▣</span><div><span class="mini-label">HOW MANY GIFTS?</span><h2>จำนวนของขวัญ</h2></div></div><label class="field-label" for="giftInput">จำนวนกล่องของขวัญ</label><div class="number-control"><button id="minusGift" aria-label="ลดจำนวน">−</button><input id="giftInput" type="number" min="1" max="200" value="8"><button id="plusGift" aria-label="เพิ่มจำนวน">＋</button></div><p class="field-hint">กล่องจะถูกจับคู่กับผู้โชคดีโดยอัตโนมัติ</p><div class="gift-preview"><span>🎁</span><div><strong id="previewCount">8 กล่อง</strong><small>พร้อมส่งต่อรอยยิ้ม</small></div><span class="preview-spark">✧</span></div><button id="saveSetup" class="save-button">บันทึกและไปที่วงล้อ <span>→</span></button></section></div>
+      <div class="reset-row"><span>เริ่มกิจกรรมใหม่?</span><button id="resetButton">ล้างผลการจับรางวัล</button></div>
+    </section>
+  </main>
+  <footer>ทำให้ช่วงเวลาส่งท้ายปีพิเศษขึ้นอีกนิด <span>✦</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <div id="celebrationFx" class="celebration-fx" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body></html>
